@@ -544,7 +544,7 @@
         '<button type="button" class="gv-fab" id="gvFab" aria-expanded="false" aria-controls="gvPanel" aria-label="Open chat assistant">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="9.5" r="1.1" fill="currentColor"/><circle cx="12" cy="9.5" r="1.1" fill="currentColor"/><circle cx="15" cy="9.5" r="1.1" fill="currentColor"/></svg></button>' +
         '<section class="gv-panel" id="gvPanel" role="dialog" aria-label="Portfolio assistant" hidden>' +
-        '<header class="gv-head"><span class="gv-dot" aria-hidden="true"></span><div><b>Ask about Nishchitha</b><small>Quick answers from this portfolio</small></div><button type="button" class="gv-x" id="gvX" aria-label="Close chat">&times;</button></header>' +
+        '<header class="gv-head"><span class="gv-dot" aria-hidden="true"></span><div><b>Ask about GANV</b><small>Quick answers from this portfolio</small></div><button type="button" class="gv-x" id="gvX" aria-label="Close chat">&times;</button></header>' +
         '<div class="gv-log" id="gvLog" role="log" aria-live="polite"></div>' +
         '<div class="gv-chips" id="gvChips"></div>' +
         '<form class="gv-form" id="gvForm" autocomplete="off"><input id="gvIn" type="text" maxlength="200" placeholder="Ask about projects, skills, contact&hellip;" aria-label="Your question"><button type="submit" aria-label="Send">&#10148;</button></form></section>';
