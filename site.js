@@ -456,7 +456,7 @@
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
       const ease = t => 1 - Math.pow(1 - t, 3);
       let pinH = 0, geo = null;
-      const mq = window.matchMedia('(max-width: 767px)');
+      const mq = window.matchMedia('(max-width: 767px), (max-aspect-ratio: 1/1)');
       function stackMode() {
         const on = mq.matches;
         sec.classList.toggle('hg-stack', on);
@@ -474,7 +474,7 @@
         const vw = track.clientWidth, step = cw * (1 - ov), total = cw + (N - 1) * step, pad = Math.min(24, vw * .05);
         const fits = total <= vw - pad * 2;
         geo = { cw, vw, step, startX: fits ? (vw - total) / 2 : pad, shift: fits ? 0 : total - (vw - pad * 2) };
-        sec.style.height = Math.round(pinH + (N - 1) * Math.max(innerHeight * .7, 360)) + 'px';
+        sec.style.height = Math.round(pinH + (N - 1) * Math.max(Math.min(innerHeight, 900) * .7, 360)) + 'px';
       }
       function render() {
         if (!geo) return;

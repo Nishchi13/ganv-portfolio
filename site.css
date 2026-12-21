@@ -332,6 +332,16 @@
       .hg-desc { -webkit-line-clamp: 4; font-size: .8rem; }
     }
 
+
+    /* tall viewports (phone in desktop-site mode, portrait tablets): cap full-height sections so nothing floats in empty space */
+    @media (min-width: 900px) {
+      .hero { height: min(100vh, 900px); }
+      .hero-portrait { width: min(100%, calc((min(100vh, 900px) - 70px) * .7336)); }
+    }
+    .about-section { min-height: min(100vh, 900px); }
+    .hg-pin { height: min(100vh, 900px); }
+    .sub .contact { min-height: min(72vh, 640px); }
+    .hg.hg-stack .hg-track { max-width: 620px; margin: 0 auto; }
     /* phones: vertical deck, cards stack over each other as you scroll (no sideways pan) */
     .hg.hg-stack { height: auto !important; }
     .hg.hg-stack .hg-pin { position: static; height: auto; min-height: 0; overflow: visible; padding: 48px 0 56px; justify-content: flex-start; }
