@@ -112,6 +112,22 @@
     .project-card-name { color: #F4F0D8; font-weight: 300; letter-spacing: .04em; font-size: clamp(.85rem, 1.2vw, 1.05rem); opacity: .85; line-height: 1.3; }
     .live-project-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 9999px; border: 2px solid #F4F0D8; padding: 8px 26px; color: #F4F0D8; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; white-space: nowrap; transition: background-color .2s; align-self: flex-start; }
     .live-project-btn:hover { background: rgba(244,240,216,.1); }
+    .skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: #EDE951; color: #120D02; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+    .skip-link:focus { top: 12px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 899px) { .hero-bottom { flex-direction: column; align-items: center; gap: 14px; text-align: center; } .hero-tagline { text-align: center; } .hero-actions { justify-content: center; } .hero-actions .contact-btn { padding-left: 24px; padding-right: 24px; } }
+    .contact-btn.ghost-btn { background: transparent; color: #F4F0D8; border: 2px solid rgba(244,240,216,.7); text-decoration: none; }
+    .contact-btn.ghost-btn:hover { background: rgba(244,240,216,.1); opacity: 1; }
+    .glance { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+    .glance > div { border: 1px solid rgba(244,240,216,.22); border-radius: 16px; padding: 14px 16px; background: rgba(18,13,2,.55); }
+    .glance b { display: block; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; color: #EDE951; line-height: 1.1; }
+    .glance span { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,240,216,.75); }
+    @media (min-width: 640px) { .glance { grid-template-columns: repeat(4, 1fr); } }
+    .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 28px 20px 36px; border-top: 1px solid rgba(244,240,216,.15); color: rgba(244,240,216,.7); font-size: .9rem; }
+    @media (min-width: 768px) { .site-footer { padding: 32px 40px 40px; } }
+    .site-footer .mono { font-weight: 800; letter-spacing: .12em; color: #F4F0D8; }
+    .site-footer a { color: #F4F0D8; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .site-footer a:hover { color: #EDE951; }
     .project-links { display: flex; flex-wrap: wrap; gap: 10px; }
     .live-project-btn.live-demo { background: #EDE951; border-color: #EDE951; color: #120D02; font-weight: 600; }
     .live-project-btn.live-demo:hover { background: #FAF6A5; border-color: #FAF6A5; }
@@ -221,6 +237,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#about">Skip to content</a>
   <main style="background-color:#120D02; overflow-x:clip;">
 
     <!-- HERO -->
@@ -244,8 +261,9 @@
           <div class="fade-in" style="--fade-y:20px;" data-delay="350">
             <p class="hero-tagline">I build the software, rally the team, and run the show.</p>
           </div>
-          <div class="fade-in" style="--fade-y:20px;" data-delay="500">
+          <div class="fade-in hero-actions" style="--fade-y:20px;" data-delay="500">
             <a href="#contact" class="contact-btn">Contact Me</a>
+            <a href="./Nishchitha_Varsha_Resume.pdf" class="contact-btn ghost-btn" download>Resume (PDF)</a>
           </div>
         </div>
           </div>
@@ -275,6 +293,12 @@
             <span class="pill">B.E. CSE, T. John Institute of Technology (VTU)</span>
             <span class="pill">CGPA 8.0</span>
             <span class="pill">DBMS &middot; AI/ML</span>
+          </div>
+          <div class="glance fade-in" style="--fade-y:20px;" data-delay="150" aria-label="At a glance">
+            <div><b data-count="2027" data-plain="1">2027</b><span>Graduation</span></div>
+            <div><b data-count="8.0" data-dec="1">8.0</b><span>CGPA</span></div>
+            <div><b data-count="50" data-suffix="+">50+</b><span>Hires handled</span></div>
+            <div><b data-count="4">4</b><span>Featured projects</span></div>
           </div>
         </div>
         <div class="fade-in" style="--fade-y:20px;" data-delay="300"><a href="#contact" class="contact-btn">Contact Me</a></div>
@@ -341,10 +365,17 @@
         <a class="mail" href="mailto:nishchithavarsha@gmail.com">nishchithavarsha@gmail.com</a>
         <button class="contact-btn" id="copyMail" type="button">Copy email</button>
         <a class="contact-btn" href="https://github.com/Nishchi13" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="contact-btn" href="./Nishchitha_Varsha_Resume.pdf" download>Resume (PDF)</a>
       </div>
       <p class="langs">Bangalore, Karnataka &middot; English, Kannada, Hindi, Telugu, Tamil</p>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <span class="mono">GANV</span>
+    <span>&copy; 2026 G A Nishchitha Varsha</span>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
 
   <script>
     // ===== DATA =====
@@ -406,7 +437,7 @@
       { number:'03', category:'Hoot &amp; Howl website', name:'Web Development Intern, Hoot &amp; Howl Learning LLP', role:'Official website', tags:['Web development'],
         desc:'Developed the official website for an educational and tutoring platform.', a:'#2B2F14', b:'#120D02' },
       { number:'04', category:'LexGuard AI', name:'Python project', role:'Document risk analyzer', tags:['Python','AI/ML','Research paper'],
-        desc:'A Python document risk analyzer that uses AI, also submitted as a research paper.', live:'https://lexguard-ai-bjll.onrender.com/', a:'#5D5618', b:'#1A1601' },
+        desc:'A Python document risk analyzer that uses AI, also submitted as a research paper.', live:'https://lexguard-ai-bjll.onrender.com/', repo:'https://github.com/Nishchi13/LexGuard-AI-Public', a:'#5D5618', b:'#1A1601' },
     ];
 
     const EXPERIENCE = [
@@ -498,7 +529,7 @@
             </div>
             <div class="project-links">
               ${p.live ? '<a href="' + p.live + '" class="live-project-btn live-demo" target="_blank" rel="noopener noreferrer">Live demo</a>' : ''}
-              <a href="https://github.com/Nishchi13" class="live-project-btn" target="_blank" rel="noopener noreferrer">View GitHub</a>
+              <a href="${p.repo || 'https://github.com/Nishchi13'}" class="live-project-btn" target="_blank" rel="noopener noreferrer">${p.repo ? 'View code' : 'View GitHub'}</a>
             </div>
           </div>
           <div class="project-card-images">
@@ -588,6 +619,24 @@
         card.style.transform = `scale(${s})`;
       });
     }
+
+    // ===== AT-A-GLANCE COUNTERS =====
+    (function () {
+      const els = document.querySelectorAll('.glance b[data-count]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fmt = (el, v) => (el.dataset.dec ? v.toFixed(1) : Math.round(v)) + (el.dataset.suffix || '');
+      if (reduce || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return; io.unobserve(en.target);
+          const el = en.target; if (el.dataset.plain) return;
+          const to = parseFloat(el.dataset.count), t0 = performance.now(), d = 1100;
+          const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(el, to * e); if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(el, to); };
+          requestAnimationFrame(step);
+        });
+      }, { threshold: .6 });
+      els.forEach((el) => io.observe(el));
+    })();
 
     // ===== ABOUT BACKGROUND: interactive circuit board =====
     (function () {
