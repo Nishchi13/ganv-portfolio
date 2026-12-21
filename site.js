@@ -53,7 +53,7 @@
       { number:'01', category:'TrustNet', name:'Software Associate Intern, Crawl Corp India', role:'Led development', tags:['Python','Git','GitHub','Unit testing'],
         desc:'Led TrustNet development, built Python backend components, wrote unit tests, and reviewed pull requests.', a:'#3A3204', b:'#120D02' },
       { number:'02', category:'Katte by Rasphera', name:'Web Application Development Intern, Rasphera', role:'Responsive interfaces', tags:['HTML','CSS','JavaScript'],
-        desc:'Built responsive interfaces for Katte, a platform for neighbourhood communities of senior citizens.', a:'#4A2A05', b:'#120D02' },
+        desc:'Built responsive interfaces for Katte, a platform for neighbourhood communities of senior citizens.', live:'https://nishchi13.github.io/katte-by-rasphera/', repo:'https://github.com/Nishchi13/katte-by-rasphera', a:'#4A2A05', b:'#120D02' },
       { number:'03', category:'Hoot &amp; Howl website', name:'Web Development Intern, Hoot &amp; Howl Learning LLP', role:'Official website', tags:['Web development'],
         desc:'Developed the official website for an educational and tutoring platform.', live:'https://nishchi13.github.io/hoot-and-howl/', repo:'https://github.com/Nishchi13/hoot-and-howl', a:'#2B2F14', b:'#120D02' },
       { number:'04', category:'LexGuard AI', name:'Python project', role:'Document risk analyzer', tags:['Python','AI/ML','Research paper'],
