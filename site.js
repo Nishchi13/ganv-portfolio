@@ -358,7 +358,7 @@
       function spawn(tr, dir, from) { pulses.push({ tr, p: from === undefined ? (dir > 0 ? 0 : tr.total) : from, dir, sp: 2 + Math.random() * 1.6 }); }
       function step() {
         frame++;
-        if (frame % 22 === 0 && pulses.length < 16 && traces.length) { const tr = traces[Math.floor(Math.random() * traces.length)], d = Math.random() < 0.5 ? 1 : -1; spawn(tr, d); }
+        if (!reduce && frame % 22 === 0 && pulses.length < 16 && traces.length) { const tr = traces[Math.floor(Math.random() * traces.length)], d = Math.random() < 0.5 ? 1 : -1; spawn(tr, d); }
         pulses.forEach(q => { q.p += q.dir * q.sp; });
         pulses = pulses.filter(q => q.p >= -4 && q.p <= q.tr.total + 4);
         ripples.forEach(rp => { rp.r += 5; rp.a -= 0.016; }); ripples = ripples.filter(rp => rp.a > 0);
@@ -399,9 +399,9 @@
         if (mouse.x > -100) { ctx.strokeStyle = 'rgba(250,246,165,.55)'; ctx.lineWidth = 1; ctx.strokeRect(mouse.x - 6, mouse.y - 6, 12, 12); }
       }
       function loop() { if (!running) return; step(); draw(); requestAnimationFrame(loop); }
-      function setRun(v) { if (reduce) return; if (v && !running) { running = true; requestAnimationFrame(loop); } else if (!v) running = false; }
+      function setRun(v) { if (v && !running) { running = true; requestAnimationFrame(loop); } else if (!v) running = false; }
       const pos = e => { const r = sec.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; };
-      if (!reduce) {
+      {
         sec.addEventListener('pointermove', pos, { passive: true });
         sec.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
         // click or tap: send data pulses outward along every nearby trace
@@ -462,23 +462,22 @@
         const vw = track.clientWidth, step = cw * (1 - ov), total = cw + (N - 1) * step, pad = Math.min(24, vw * .05);
         const fits = total <= vw - pad * 2;
         geo = { cw, vw, step, startX: fits ? (vw - total) / 2 : pad, shift: fits ? 0 : total - (vw - pad * 2) };
-        sec.style.height = reduce ? '' : Math.round(pinH + (N - 1) * Math.max(innerHeight * .7, 360)) + 'px';
+        sec.style.height = Math.round(pinH + (N - 1) * Math.max(innerHeight * .7, 360)) + 'px';
       }
       function render() {
-        if (reduce || !geo) return;
+        if (!geo) return;
         const rect = sec.getBoundingClientRect(), span = Math.max(1, sec.offsetHeight - pinH);
         const P = clamp(-rect.top / span, 0, 1), Q = clamp((P - .04) / .92, 0, 1);
         const tx = -geo.shift * Q;
         cardsEl.forEach((c, i) => {
           const t = i === 0 ? 1 : clamp(Q * (N - 1) - (i - 1), 0, 1), e = ease(t);
-          const x = geo.startX + i * geo.step + tx + (1 - e) * (geo.vw * .9);
-          c.style.opacity = i === 0 ? 1 : String(clamp(e * 4, 0, 1));
+          const x = geo.startX + i * geo.step + tx + (reduce ? 0 : (1 - e) * (geo.vw * .9));
+          c.style.opacity = i === 0 ? 1 : String(reduce ? e : clamp(e * 4, 0, 1));
           c.style.visibility = (i > 0 && e <= 0.01) ? 'hidden' : 'visible';
-          c.style.transform = `translate3d(${x}px,0,0) scale(${.94 + .06 * e})`;
+          c.style.transform = `translate3d(${x}px,0,0) scale(${reduce ? 1 : .94 + .06 * e})`;
         });
         if (bar) bar.style.width = (P * 100) + '%';
       }
-      if (reduce) { sec.classList.add('hg-static'); cardsEl.forEach(c => { c.style.transform = ''; }); }
       const refresh = () => { measure(); render(); };
       refresh();
       window.addEventListener('scroll', render, { passive: true });
