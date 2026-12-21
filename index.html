@@ -98,7 +98,9 @@
     .about-content { display: flex; flex-direction: column; align-items: center; gap: 64px; max-width: 896px; width: 100%; position: relative; z-index: 10; }
     .about-inner { display: flex; flex-direction: column; align-items: center; gap: 40px; width: 100%; }
     .about-heading, .services-heading, .projects-heading, .exp-heading { font-weight: 900; text-transform: uppercase; line-height: .85; letter-spacing: -.02em; text-align: center; width: 100%; font-size: clamp(3rem, 12vw, 160px); padding-bottom: .06em; }
-    .about-text { color: #F4F0D8; font-weight: 500; text-align: center; line-height: 1.7; max-width: 640px; font-size: clamp(1rem, 2vw, 1.35rem); }
+    .about-text { color: #F4F0D8; font-weight: 500; text-align: center; line-height: 1.7; max-width: 740px; font-size: clamp(.98rem, 1.8vw, 1.2rem); }
+    .about-para { margin: 0 0 1.05em; } .about-para:last-child { margin-bottom: 0; }
+    .about-para.lead { font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.35; font-weight: 600; margin-bottom: 1.2em; }
     .about-text .char { position: relative; display: inline-block; }
     .about-text .char-placeholder { visibility: hidden; font-weight: 500; }
     .about-text .char-visible { position: absolute; inset: 0; font-weight: 500; color: #F4F0D8; opacity: .2; }
@@ -365,7 +367,7 @@
       <div class="about-content">
         <div class="about-inner">
           <div class="fade-in" style="--fade-y:40px;" data-delay="0"><h2 class="about-heading hero-heading">About me</h2></div>
-          <p class="about-text" id="animatedText" aria-label="Final-year computer science student in Bangalore with a CGPA of 8.0. I build Python backends and responsive web interfaces, and as Operations Head I coordinated campus recruitment drives and onboarded interns. I speak English, Kannada, Hindi, Telugu and Tamil."></p>
+          <div class="about-text" id="animatedText"></div>
           <div class="about-facts fade-in" style="--fade-y:20px;" data-delay="100">
             <span class="pill">B.E. CSE, T. John Institute of Technology (VTU)</span>
             <span class="pill">CGPA 8.0</span>
@@ -531,7 +533,14 @@
       { date:'Aug &ndash; Oct 2023', role:'Robotics Intern', org:'ComedKares', desc:'Built a working bot in a team of interns and designed interface flows in Figma. Runner-Up Award.' },
     ];
 
-    const ABOUT_TEXT = "Final-year computer science student in Bangalore with a CGPA of 8.0. I build Python backends and responsive web interfaces, and as Operations Head I coordinated campus recruitment drives and onboarded interns. I speak English, Kannada, Hindi, Telugu and Tamil.";
+    const ABOUT_PARAS = [
+      "I think like an engineer, lead like a strategist, and execute like an entrepreneur.",
+      "I am a Computer Science Engineering undergraduate with hands-on experience in frontend and backend development, business operations, and team leadership. My journey extends beyond conventional engineering, combining technical expertise with operational excellence and strategic decision-making.",
+      "From developing digital solutions to managing cross-functional teams, driving recruitment initiatives, and overseeing business operations, I thrive in environments where innovation meets execution.",
+      "Curiosity drives me, challenges shape me, and ambition keeps me moving forward. I believe in taking ownership, embracing complexity, and turning ideas into tangible outcomes.",
+      "I don't limit myself to a single role. I build, lead, innovate, and deliver."
+    ];
+    const ABOUT_TEXT = ABOUT_PARAS.join(" ");
 
     // ===== MARQUEE =====
     const row1El = document.getElementById('marqueeRow1');
@@ -564,20 +573,26 @@
 
     // ===== ANIMATED TEXT =====
     const textContainer = document.getElementById('animatedText');
-    ABOUT_TEXT.split(/(\s+)/).forEach(tok => {
-      if (!tok) return;
-      if (/^\s+$/.test(tok)) { textContainer.appendChild(document.createTextNode(' ')); return; }
-      const word = document.createElement('span');
-      word.style.display = 'inline-block';
-      tok.split('').forEach(ch => {
-        const span = document.createElement('span'); span.className = 'char';
-        const ph = document.createElement('span'); ph.className = 'char-placeholder'; ph.textContent = ch;
-        const vis = document.createElement('span'); vis.className = 'char-visible'; vis.textContent = ch;
-        span.appendChild(ph); span.appendChild(vis); word.appendChild(span);
+    ABOUT_PARAS.forEach((para, pi) => {
+      const p = document.createElement('p');
+      p.className = 'about-para' + (pi === 0 ? ' lead' : '');
+      para.split(/(\s+)/).forEach(tok => {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { p.appendChild(document.createTextNode(' ')); return; }
+        const word = document.createElement('span');
+        word.style.display = 'inline-block';
+        tok.split('').forEach(ch => {
+          const span = document.createElement('span'); span.className = 'char';
+          const ph = document.createElement('span'); ph.className = 'char-placeholder'; ph.textContent = ch;
+          const vis = document.createElement('span'); vis.className = 'char-visible'; vis.textContent = ch;
+          span.appendChild(ph); span.appendChild(vis); word.appendChild(span);
+        });
+        p.appendChild(word);
       });
-      textContainer.appendChild(word);
+      textContainer.appendChild(p);
     });
-    textContainer.setAttribute('aria-label', ABOUT_TEXT);
+    textContainer.setAttribute('role', 'text');
+    textContainer.setAttribute('aria-label', ABOUT_PARAS.join(' '));
     const charEls = textContainer.querySelectorAll('.char-visible');
     textContainer.querySelectorAll('.char').forEach(c => c.setAttribute('aria-hidden', 'true'));
 
