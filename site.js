@@ -565,7 +565,7 @@
         panel.hidden = !v; root.classList.toggle('open', v); fab.setAttribute('aria-expanded', String(v));
         fab.setAttribute('aria-label', v ? 'Close chat assistant' : 'Open chat assistant');
         if (v) {
-          if (!started) { started = true; bubble('Hi, I&rsquo;m the assistant for this portfolio. Ask me about projects, experience, skills or how to get in touch.', 'bot'); setChips(); }
+          if (!started) { started = true; bubble('Hi, I&rsquo;m her digital twin &#128075; Ask me what she&rsquo;s built, what she&rsquo;s worked on, or how to get in touch.', 'bot'); setChips(); }
           setTimeout(() => input.focus(), 50);
         } else fab.focus();
       }
