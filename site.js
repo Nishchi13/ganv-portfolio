@@ -499,6 +499,82 @@
       if (window.ResizeObserver) new ResizeObserver(refresh).observe(cardsEl[0]);
     })();
 
+    // ===== PORTFOLIO ASSISTANT (all pages): answers questions from the details on this site =====
+    (function () {
+      if (document.getElementById('gvChat')) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const MAIL = 'nishchithavarsha@gmail.com', GH = 'https://github.com/Nishchi13';
+      const a = (href, label, ext) => '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + label + '</a>';
+      const CHIPS = ['Projects', 'Experience', 'Skills', 'Education', 'Resume', 'Contact'];
+      const KB = [
+        { k: ['hi', 'hello', 'hey', 'namaste', 'hola', 'good morning', 'good evening'], r: 'Hi! I can tell you about Nishchitha&rsquo;s projects, experience, skills and how to reach her. What would you like to know?' },
+        { k: ['who', 'who is', 'introduce', 'yourself', 'nishchitha', 'varsha', 'about her', 'about you', 'about nishchitha', 'summary'], r: 'G A Nishchitha Varsha is a final-year Computer Science and Engineering student in Bangalore. She builds software, coordinates teams and runs operations, and is open to software development roles and internships. ' + a('about.html', 'More on the About page') + '.' },
+        { k: ['project', 'projects', 'work', 'built', 'portfolio', 'made'], r: 'Four featured projects:<ul><li><b>TrustNet</b>: Python backend, unit tests, code reviews</li><li><b>Katte by Rasphera</b>: responsive web app for senior-citizen communities</li><li><b>Hoot &amp; Howl</b>: official website for a tutoring platform</li><li><b>LexGuard AI</b>: Python document risk analyzer, also a research paper</li></ul>' + a('projects.html', 'See all projects') + '. Ask about any of them by name.', c: ['TrustNet', 'Katte', 'Hoot & Howl', 'LexGuard AI'] },
+        { w: 3, k: ['trustnet', 'trust net'], r: '<b>TrustNet</b>: Nishchitha led its development as a Software Associate Intern at Crawl Corp India. She built Python backend components, wrote unit tests and reviewed pull requests.', c: ['Experience', 'Skills'] },
+        { w: 3, k: ['katte', 'rasphera'], r: '<b>Katte by Rasphera</b>: a platform for neighbourhood communities of senior citizens. She built its responsive interfaces in HTML, CSS and JavaScript during her internship. ' + a('https://nishchi13.github.io/katte-by-rasphera/', 'Live demo', 1) + ' &middot; ' + a('https://github.com/Nishchi13/katte-by-rasphera', 'View code', 1), c: ['Experience', 'Projects'] },
+        { w: 3, k: ['hoot', 'howl', 'tutoring'], r: '<b>Hoot &amp; Howl</b>: she developed the official website for this educational and tutoring platform as a web development intern. ' + a('https://nishchi13.github.io/hoot-and-howl/', 'Live demo', 1) + ' &middot; ' + a('https://github.com/Nishchi13/hoot-and-howl', 'View code', 1), c: ['Experience', 'Projects'] },
+        { w: 3, k: ['lexguard', 'lex guard', 'risk', 'analyzer', 'analyser', 'research', 'paper', 'ai', 'ml', 'machine learning'], r: '<b>LexGuard AI</b>: a Python document risk analyzer that uses AI. It was also submitted as a research paper. ' + a('https://lexguard-ai-bjll.onrender.com/', 'Live demo', 1) + ' &middot; ' + a('https://github.com/Nishchi13/LexGuard-AI-Public', 'View code', 1), c: ['Skills', 'Projects'] },
+        { k: ['experience', 'internship', 'internships', 'intern', 'job', 'jobs', 'career', 'worked', 'company', 'crawl', 'cci'], r: 'Recent roles:<ul><li><b>Operations Head</b>, Crawl Corp India (Sep&ndash;Dec 2026)</li><li><b>Software Associate Intern</b>, Crawl Corp India (Jul&ndash;Sep 2026)</li><li><b>Web Application Development Intern</b>, Rasphera (Oct&ndash;Dec 2025)</li><li><b>Web Development Intern</b>, Hoot &amp; Howl Learning LLP (May&ndash;Jul 2025)</li><li>Younity (Feb 2024) and ComedKares robotics (Aug&ndash;Oct 2023)</li></ul>' + a('experience.html', 'Full experience page') + '.', c: ['Operations', 'Projects'] },
+        { k: ['operations', 'recruit', 'recruitment', 'hiring', 'hires', 'hr', 'manage', 'lead', 'leadership', 'team', 'teams'], r: 'As Operations Head at Crawl Corp India, she coordinated campus recruitment drives, handled more than 50 hires, onboarded interns, managed teams and schedules, and followed up on deliverables.', c: ['Experience', 'Skills'] },
+        { k: ['skill', 'skills', 'tech', 'stack', 'technologies', 'language', 'languages', 'code', 'coding', 'programming', 'tools', 'python', 'javascript', 'html', 'css', 'git', 'figma'], r: 'Tech: <b>Python</b>, <b>HTML &amp; CSS</b>, <b>JavaScript</b>, <b>Git &amp; GitHub</b>, <b>AI/ML</b>, unit testing and <b>Figma</b> for interface design.', c: ['Projects', 'Experience'] },
+        { k: ['education', 'study', 'studying', 'college', 'university', 'degree', 'btech', 'be', 'cse', 'vtu', 'cgpa', 'graduate', 'graduation', 'student'], r: '<b>B.E. Computer Science and Engineering</b> at T. John Institute of Technology (VTU), Bangalore, 2023&ndash;2027. CGPA 8.0.', c: ['Skills', 'Experience'] },
+        { k: ['speak', 'spoken', 'kannada', 'hindi', 'telugu', 'tamil', 'english', 'communicate'], r: 'She speaks English, Kannada, Hindi, Telugu and Tamil.' },
+        { k: ['hackathon', 'sih', 'smart india', 'sports', 'activities', 'extracurricular', 'club'], r: 'Beyond coursework, she took part in the Smart India Hackathon, is a member of the college sports club, and submitted a research paper on LexGuard AI.' },
+        { k: ['resume', 'cv', 'download', 'pdf'], r: 'Here is her one-page resume: ' + a('./Nishchitha_Varsha_Resume.pdf', 'Download Resume (PDF)') + '.', c: ['Contact', 'Projects'] },
+        { k: ['contact', 'email', 'mail', 'reach', 'phone', 'connect', 'hire', 'hiring me', 'available', 'availability', 'opportunity', 'opportunities', 'collaborate', 'message'], r: 'She is open to software development roles and internships. Email ' + a('mailto:' + MAIL, MAIL) + ' or see the ' + a('contact.html', 'Contact page') + '. Code is on ' + a(GH, 'GitHub', 1) + '.', c: ['Resume', 'Projects'] },
+        { k: ['github', 'repo', 'repository', 'source'], r: 'Her code lives on ' + a(GH, 'github.com/Nishchi13', 1) + '. Each project card has its own &ldquo;View code&rdquo; link.', c: ['Projects'] },
+        { k: ['location', 'located', 'based', 'city', 'bangalore', 'bengaluru', 'live', 'relocate'], r: 'She is based in Bangalore, India.' },
+        { k: ['thanks', 'thank', 'thank you', 'great', 'awesome', 'cool', 'nice'], r: 'You&rsquo;re welcome! Anything else you&rsquo;d like to know?', c: CHIPS.slice(0, 4) },
+        { k: ['bye', 'goodbye', 'later'], r: 'Thanks for stopping by! You can reach her any time at ' + a('mailto:' + MAIL, MAIL) + '.' }
+      ];
+      const ALIAS = { 'hoot & howl': 'hoot', 'lexguard ai': 'lexguard', 'trustnet': 'trustnet', 'katte': 'katte' };
+      function answer(q) {
+        const t = ' ' + q.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9+/ ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+        let best = null, score = 0;
+        KB.forEach(e => {
+          let s = 0;
+          e.k.forEach(w => { if (t.indexOf(' ' + w + ' ') > -1) s += w.indexOf(' ') > -1 ? 2 : 1; });
+          if (s > 0) s += e.w || 0; if (s > score) { score = s; best = e; }
+        });
+        if (!best) return { r: 'I can only answer questions about Nishchitha&rsquo;s work and background. Try one of the topics below, or email ' + a('mailto:' + MAIL, MAIL) + '.', c: CHIPS };
+        return best;
+      }
+      const root = document.createElement('div'); root.id = 'gvChat';
+      root.innerHTML =
+        '<button type="button" class="gv-fab" id="gvFab" aria-expanded="false" aria-controls="gvPanel" aria-label="Open chat assistant">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="9.5" r="1.1" fill="currentColor"/><circle cx="12" cy="9.5" r="1.1" fill="currentColor"/><circle cx="15" cy="9.5" r="1.1" fill="currentColor"/></svg></button>' +
+        '<section class="gv-panel" id="gvPanel" role="dialog" aria-label="Portfolio assistant" hidden>' +
+        '<header class="gv-head"><span class="gv-dot" aria-hidden="true"></span><div><b>Ask about Nishchitha</b><small>Quick answers from this portfolio</small></div><button type="button" class="gv-x" id="gvX" aria-label="Close chat">&times;</button></header>' +
+        '<div class="gv-log" id="gvLog" role="log" aria-live="polite"></div>' +
+        '<div class="gv-chips" id="gvChips"></div>' +
+        '<form class="gv-form" id="gvForm" autocomplete="off"><input id="gvIn" type="text" maxlength="200" placeholder="Ask about projects, skills, contact&hellip;" aria-label="Your question"><button type="submit" aria-label="Send">&#10148;</button></form></section>';
+      document.body.appendChild(root);
+      const fab = root.querySelector('#gvFab'), panel = root.querySelector('#gvPanel'), log = root.querySelector('#gvLog'), chips = root.querySelector('#gvChips'), form = root.querySelector('#gvForm'), input = root.querySelector('#gvIn');
+      let started = false, busy = false;
+      const scroll = () => { log.scrollTop = log.scrollHeight; };
+      function bubble(html, who) { const d = document.createElement('div'); d.className = 'gv-m ' + who; if (who === 'me') d.textContent = html; else d.innerHTML = html; log.appendChild(d); scroll(); return d; }
+      function setChips(list) { chips.innerHTML = ''; (list || CHIPS).forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.addEventListener('click', () => ask(c)); chips.appendChild(b); }); }
+      function ask(q) {
+        q = q.trim(); if (!q || busy) return; busy = true;
+        bubble(q, 'me'); chips.innerHTML = '';
+        const typing = bubble('<i></i><i></i><i></i>', 'bot typing');
+        const res = answer(q);
+        setTimeout(() => { typing.remove(); bubble(res.r, 'bot'); setChips(res.c || CHIPS); busy = false; }, reduce ? 0 : 520);
+      }
+      function open(v) {
+        panel.hidden = !v; root.classList.toggle('open', v); fab.setAttribute('aria-expanded', String(v));
+        fab.setAttribute('aria-label', v ? 'Close chat assistant' : 'Open chat assistant');
+        if (v) {
+          if (!started) { started = true; bubble('Hi, I&rsquo;m the assistant for this portfolio. Ask me about projects, experience, skills or how to get in touch.', 'bot'); setChips(); }
+          setTimeout(() => input.focus(), 50);
+        } else fab.focus();
+      }
+      fab.addEventListener('click', () => open(panel.hidden));
+      root.querySelector('#gvX').addEventListener('click', () => open(false));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) open(false); });
+      form.addEventListener('submit', e => { e.preventDefault(); const v = input.value; input.value = ''; ask(v); });
+    })();
+
     window.addEventListener('scroll', () => { handleMarqueeScroll(); handleTextScroll(); handleProjectScale(); }, { passive: true });
     window.addEventListener('resize', () => { relayout(); sizeCards(); handleTextScroll(); });
     sizeCards(); handleMarqueeScroll(); handleTextScroll(); handleProjectScale();
