@@ -162,7 +162,7 @@
             </div>
             <div class="project-links">
               ${p.live ? '<a href="' + p.live + '" class="live-project-btn live-demo" target="_blank" rel="noopener noreferrer">Live demo</a>' : ''}
-              <a href="${p.repo || 'https://github.com/Nishchi13'}" class="live-project-btn" target="_blank" rel="noopener noreferrer">${p.repo ? 'View code' : 'View GitHub'}</a>
+              <a href="${p.repo || 'https://github.com/Nishchi13'}" class="live-project-btn" target="_blank" rel="noopener noreferrer">${'View code'}</a>
             </div>
           </div>
           <div class="project-card-images">
@@ -448,7 +448,7 @@
           <div class="tags">${p.tags.map(t => '<span>' + (TAG_ICON[t] ? ic(TAG_ICON[t]) : '') + t + '</span>').join('')}</div>
           <div class="project-links">
             ${p.live ? '<a href="' + p.live + '" class="live-project-btn live-demo" target="_blank" rel="noopener noreferrer">Live demo</a>' : ''}
-            <a href="${p.repo || GH}" class="live-project-btn" target="_blank" rel="noopener noreferrer">${p.repo ? 'View code' : 'View GitHub'}</a>
+            <a href="${p.repo || GH}" class="live-project-btn" target="_blank" rel="noopener noreferrer">${'View code'}</a>
           </div>`;
         track.appendChild(a);
       });
