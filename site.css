@@ -331,6 +331,19 @@
       .hg-card { padding-top: 18px; gap: 6px; }
       .hg-desc { -webkit-line-clamp: 4; font-size: .8rem; }
     }
+
+    /* phones: vertical deck, cards stack over each other as you scroll (no sideways pan) */
+    .hg.hg-stack { height: auto !important; }
+    .hg.hg-stack .hg-pin { position: static; height: auto; min-height: 0; overflow: visible; padding: 48px 0 56px; justify-content: flex-start; }
+    .hg.hg-stack .hg-stage { height: auto; }
+    .hg.hg-stack .hg-track { position: static; display: block; padding: 0 16px; }
+    .hg.hg-stack .hg-card { position: sticky; top: 16px; left: auto; width: auto; height: auto; min-height: 330px; margin-bottom: 28px; padding: 22px; transform: none; }
+    .hg.hg-stack .hg-card:nth-child(2) { top: 30px; }
+    .hg.hg-stack .hg-card:nth-child(3) { top: 44px; }
+    .hg.hg-stack .hg-card:nth-child(4) { top: 58px; margin-bottom: 0; }
+    .hg.hg-stack .hg-card .tags { margin-top: 10px; }
+    .hg.hg-stack .hg-card .hg-desc { -webkit-line-clamp: unset; }
+    .hg.hg-stack .hg-progress { display: none; }
     .hg.hg-static { height: auto !important; }
     .hg.hg-static .hg-pin { position: static; height: auto; min-height: 0; overflow: visible; padding: 56px 0 48px; }
     .hg.hg-static .hg-stage { height: auto; }

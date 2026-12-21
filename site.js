@@ -456,7 +456,19 @@
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
       const ease = t => 1 - Math.pow(1 - t, 3);
       let pinH = 0, geo = null;
+      const mq = window.matchMedia('(max-width: 767px)');
+      function stackMode() {
+        const on = mq.matches;
+        sec.classList.toggle('hg-stack', on);
+        if (on) {
+          sec.style.height = '';
+          cardsEl.forEach(c => { c.style.opacity = ''; c.style.visibility = ''; c.style.transform = ''; });
+          if (bar) bar.style.width = '';
+        }
+        return on;
+      }
       function measure() {
+        if (stackMode()) { geo = null; return; }
         pinH = pin.offsetHeight;
         const cw = cardsEl[0].offsetWidth, ov = parseFloat(getComputedStyle(sec).getPropertyValue('--ov')) || .5;
         const vw = track.clientWidth, step = cw * (1 - ov), total = cw + (N - 1) * step, pad = Math.min(24, vw * .05);
