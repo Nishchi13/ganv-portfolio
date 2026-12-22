@@ -393,7 +393,8 @@
     .hg.hg-stack .hg-card { position: sticky; top: 16px; left: auto; width: auto; height: auto; min-height: 330px; margin-bottom: 28px; padding: 22px; transform: none; }
     .hg.hg-stack .hg-card:nth-child(2) { top: 30px; }
     .hg.hg-stack .hg-card:nth-child(3) { top: 44px; }
-    .hg.hg-stack .hg-card:nth-child(4) { top: 58px; margin-bottom: 0; }
+    .hg.hg-stack .hg-card:nth-child(4) { top: 58px; }
+    .hg.hg-stack .hg-card:last-child { margin-bottom: 0; }
     .hg.hg-stack .hg-card .tags { margin-top: 10px; }
     .hg.hg-stack .hg-card .hg-desc { -webkit-line-clamp: unset; }
     .hg.hg-stack .hg-progress { display: none; }

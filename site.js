@@ -36,33 +36,31 @@
     ];
     const TILES_2 = [
       ['Campus recruitment', '', '', 1, ['cap']], ['Intern onboarding', '', '', 1, ['userplus']], ['Team &amp; schedule coordination', '', '', 1, ['calendar']],
-      ['Deliverable follow-up', '#4A2A05', '#120D02', 0, ['check']], ['TrustNet', '#2B2F14', '#1A1601', 0, ['shield']], ['Katte by Rasphera', '#5D5618', '#1A1601', 0, ['users']],
+      ['Deliverable follow-up', '#4A2A05', '#120D02', 0, ['check']], ['Katte by Rasphera', '#5D5618', '#1A1601', 0, ['users']],
       ['Hoot &amp; Howl', '#3A1F05', '#120D02', 0, ['globe']], ['LexGuard AI', '#3A3204', '#1A1601', 0, ['file']], ['Smart India Hackathon', '#4A2A05', '#1A1601', 0, ['trophy']],
       ['Networking', '#2B2F14', '#120D02', 0, ['network']], ['Machine learning', '#5D5618', '#120D02', 0, ['cpu']]
     ];
 
     const SERVICES = [
-      { number:'01', name:'Software development', description:'Python backends and responsive web interfaces, across TrustNet, Katte by Rasphera, the Hoot &amp; Howl website and LexGuard AI.' },
-      { number:'02', name:'Team coordination', description:'Led TrustNet development, reviewed pull requests and mentored developers.' },
+      { number:'01', name:'Software development', description:'Python backends and responsive web interfaces, across Katte by Rasphera, the Hoot &amp; Howl website and LexGuard AI.' },
+      { number:'02', name:'Team coordination', description:'Coordinated priorities and releases, reviewed pull requests and mentored developers.' },
       { number:'03', name:'Operations', description:'As Operations Head at Crawl Corp India: coordinating campus recruitment drives, onboarding interns, managing teams and schedules, and following up on deliverables.' },
       { number:'04', name:'Interface design', description:'Designed interface flows in Figma during a robotics internship, and build responsive interfaces in HTML, CSS and JavaScript.' },
       { number:'05', name:'Research', description:'Submitted &ldquo;LexGuard AI&rdquo;, a document risk analyzer, as a research paper.' },
     ];
 
     const PROJECTS = [
-      { number:'01', category:'TrustNet', name:'Software Associate Intern, Crawl Corp India', role:'Led development', tags:['Python','Git','GitHub','Unit testing'],
-        desc:'Led TrustNet development, built Python backend components, wrote unit tests, and reviewed pull requests.', a:'#3A3204', b:'#120D02' },
-      { number:'02', category:'Katte by Rasphera', name:'Web Application Development Intern, Rasphera', role:'Responsive interfaces', tags:['HTML','CSS','JavaScript'],
+      { number:'01', category:'Katte by Rasphera', name:'Web Application Development Intern, Rasphera', role:'Responsive interfaces', tags:['HTML','CSS','JavaScript'],
         desc:'Built responsive interfaces for Katte, a platform for neighbourhood communities of senior citizens.', live:'https://nishchi13.github.io/katte-by-rasphera/', repo:'https://github.com/Nishchi13/katte-by-rasphera', a:'#4A2A05', b:'#120D02' },
-      { number:'03', category:'Hoot &amp; Howl website', name:'Web Development Intern, Hoot &amp; Howl Learning LLP', role:'Official website', tags:['Web development'],
+      { number:'02', category:'Hoot &amp; Howl website', name:'Web Development Intern, Hoot &amp; Howl Learning LLP', role:'Official website', tags:['Web development'],
         desc:'Developed the official website for an educational and tutoring platform.', live:'https://nishchi13.github.io/hoot-and-howl/', repo:'https://github.com/Nishchi13/hoot-and-howl', a:'#2B2F14', b:'#120D02' },
-      { number:'04', category:'LexGuard AI', name:'Python project', role:'Document risk analyzer', tags:['Python','AI/ML','Research paper'],
+      { number:'03', category:'LexGuard AI', name:'Python project', role:'Document risk analyzer', tags:['Python','AI/ML','Research paper'],
         desc:'A Python document risk analyzer that uses AI, also submitted as a research paper.', live:'https://lexguard-ai-bjll.onrender.com/', repo:'https://github.com/Nishchi13/LexGuard-AI-Public', a:'#5D5618', b:'#1A1601' },
     ];
 
     const EXPERIENCE = [
       { date:'Sep &ndash; Dec 2026', role:'Operations Head', org:'Crawl Corp India Pvt. Ltd.', feature:true, bullets:['Coordinated campus recruitment drives and onboarded interns.','Managed teams and schedules.','Followed up on deliverables and tracked milestones.','Coordinated cross-functional projects.','Recruitment and onboarding covered more than 50 hires.'] },
-      { date:'Jul &ndash; Sep 2026', role:'Software Associate Intern', org:'Crawl Corp India Pvt. Ltd.', desc:'Led TrustNet development, built Python backend components, wrote unit tests, and reviewed pull requests.' },
+      { date:'Jul &ndash; Sep 2026', role:'Software Associate Intern', org:'Crawl Corp India Pvt. Ltd.', desc:'Built Python backend components, wrote unit tests, and reviewed pull requests.' },
       { date:'Oct &ndash; Dec 2025', role:'Web Application Development Intern', org:'Rasphera', desc:'Built responsive interfaces for Katte, a platform for neighbourhood communities of senior citizens.' },
       { date:'May &ndash; Jul 2025', role:'Web Development Intern', org:'Hoot &amp; Howl Learning LLP', desc:'Developed the official website for an educational and tutoring platform.' },
       { date:'Feb 2024', role:'Intern', org:'Younity', desc:'Strengthened negotiation and communication skills and completed an Excel fundamentals course. Received the Rising Star recognition.' },
@@ -509,8 +507,7 @@
       const KB = [
         { k: ['hi', 'hello', 'hey', 'namaste', 'hola', 'good morning', 'good evening'], r: 'Hi! I can tell you about Nishchitha&rsquo;s projects, experience, skills and how to reach her. What would you like to know?' },
         { k: ['who', 'who is', 'introduce', 'yourself', 'nishchitha', 'varsha', 'about her', 'about you', 'about nishchitha', 'summary'], r: 'G A Nishchitha Varsha is a final-year Computer Science and Engineering student in Bangalore. She builds software, coordinates teams and runs operations, and is open to software development roles and internships. ' + a('about.html', 'More on the About page') + '.' },
-        { k: ['project', 'projects', 'work', 'built', 'portfolio', 'made'], r: 'Four featured projects:<ul><li><b>TrustNet</b>: Python backend, unit tests, code reviews</li><li><b>Katte by Rasphera</b>: responsive web app for senior-citizen communities</li><li><b>Hoot &amp; Howl</b>: official website for a tutoring platform</li><li><b>LexGuard AI</b>: Python document risk analyzer, also a research paper</li></ul>' + a('projects.html', 'See all projects') + '. Ask about any of them by name.', c: ['TrustNet', 'Katte', 'Hoot & Howl', 'LexGuard AI'] },
-        { w: 3, k: ['trustnet', 'trust net'], r: '<b>TrustNet</b>: Nishchitha led its development as a Software Associate Intern at Crawl Corp India. She built Python backend components, wrote unit tests and reviewed pull requests.', c: ['Experience', 'Skills'] },
+        { k: ['project', 'projects', 'work', 'built', 'portfolio', 'made'], r: 'Three featured projects:<ul><li><b>Katte by Rasphera</b>: responsive web app for senior-citizen communities</li><li><b>Hoot &amp; Howl</b>: official website for a tutoring platform</li><li><b>LexGuard AI</b>: Python document risk analyzer, also a research paper</li></ul>' + a('projects.html', 'See all projects') + '. Ask about any of them by name.', c: ['Katte', 'Hoot & Howl', 'LexGuard AI'] },
         { w: 3, k: ['katte', 'rasphera'], r: '<b>Katte by Rasphera</b>: a platform for neighbourhood communities of senior citizens. She built its responsive interfaces in HTML, CSS and JavaScript during her internship. ' + a('https://nishchi13.github.io/katte-by-rasphera/', 'Live demo', 1) + ' &middot; ' + a('https://github.com/Nishchi13/katte-by-rasphera', 'View code', 1), c: ['Experience', 'Projects'] },
         { w: 3, k: ['hoot', 'howl', 'tutoring'], r: '<b>Hoot &amp; Howl</b>: she developed the official website for this educational and tutoring platform as a web development intern. ' + a('https://nishchi13.github.io/hoot-and-howl/', 'Live demo', 1) + ' &middot; ' + a('https://github.com/Nishchi13/hoot-and-howl', 'View code', 1), c: ['Experience', 'Projects'] },
         { w: 3, k: ['lexguard', 'lex guard', 'risk', 'analyzer', 'analyser', 'research', 'paper', 'ai', 'ml', 'machine learning'], r: '<b>LexGuard AI</b>: a Python document risk analyzer that uses AI. It was also submitted as a research paper. ' + a('https://lexguard-ai-bjll.onrender.com/', 'Live demo', 1) + ' &middot; ' + a('https://github.com/Nishchi13/LexGuard-AI-Public', 'View code', 1), c: ['Skills', 'Projects'] },
@@ -527,8 +524,7 @@
         { k: ['thanks', 'thank', 'thank you', 'great', 'awesome', 'cool', 'nice'], r: 'You&rsquo;re welcome! Anything else you&rsquo;d like to know?', c: CHIPS.slice(0, 4) },
         { k: ['bye', 'goodbye', 'later'], r: 'Thanks for stopping by! You can reach her any time at ' + a('mailto:' + MAIL, MAIL) + '.' }
       ];
-      const ALIAS = { 'hoot & howl': 'hoot', 'lexguard ai': 'lexguard', 'trustnet': 'trustnet', 'katte': 'katte' };
-      function answer(q) {
+            function answer(q) {
         const t = ' ' + q.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9+/ ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
         let best = null, score = 0;
         KB.forEach(e => {
